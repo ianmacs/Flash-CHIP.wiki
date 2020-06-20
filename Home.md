@@ -110,10 +110,11 @@ deb http://chip.jfpossibilities.com/chip/debian/repo jessie main
 4. Then do `sudo apt update`. Install the tool `screen` with `sudo apt install screen`.
 5. Become familiar with `screen`. 
 6. Sorry, really do become familiar with the tool `screen`. Learn at least that `C-a a d` will detach a screen within a screen and what `screen -rd` does. You may need them in the following steps.
-7. Select your locale with `sudo dpkg-reconfigure locales`
-8. Select your timezone with `sudo dpkg-reconfigure tzdata`
-9. Upgrade your distribution to stretch with `sudo apt dist-upgrade`. It will ask questions. Install the maintainer's version of `sshd-config`, otherwise keep the locally installed version of configuration files.
-10. If at this point you are connected to the screen via wireless network, the connection may break when network-manager is updated. Reconnect via serial line if possible. If not possible, wait 5 minutes, connect a USB keyboard and type
+7. Execute all following commands in a `screen` terminal.
+8. Select your locale with `sudo dpkg-reconfigure locales`
+9. Select your timezone with `sudo dpkg-reconfigure tzdata`
+10. Upgrade your distribution to stretch with `sudo apt dist-upgrade`. It will ask questions. Install the maintainer's version of `sshd-config`, otherwise keep the locally installed version of configuration files.
+11. If at this point you are connected to the screen via wireless network, the connection may break when network-manager is updated. Reconnect via serial line if possible. If not possible, wait 5 minutes, connect a USB keyboard and type
 ```
 chip
 chip
@@ -122,3 +123,14 @@ chip
 ```
 If the chip does not power down after a few seconds, repeat a couple of times. If still powered on, remove the power supply and reboot.
 
+## Upgrade to Debian 10 (buster)
+
+Reconnect to wireless network. Debian 9 seems to be still supported in 2020. You may stay there. 
+I want to upgrade to current Debian 10 Buster. This is what I do:
+
+1. Replace all occurrences of "stretch" with "buster" in `/etc/apt/sources.list`
+2. Execute the following commands in a `screen` terminal.
+3. `sudo apt update`
+4. `sudo apt dist-upgrade`. When asked, keep the installed version of config files.
+
+This worked without any problems.
