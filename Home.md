@@ -125,10 +125,12 @@ If the chip does not power down after a few seconds, repeat a couple of times. I
 
 ## Upgrade to Debian 10 (buster)
 
+The upgrade to stretch may have installed a new kernel, which really is the latest kernel that NTC has published for stretch. Newer Debian releases will work with this old kernel for some time. When they do not anymore with Reboot to activate the new kernel if you have not done so since installing yet.
+
 Reconnect to wireless network. Debian 9 seems to be still supported in 2020. You may stay there. 
 I want to upgrade to current Debian 10 Buster. This is what I do:
 
-1. Replace all occurrences of "stretch" with "buster" in `/etc/apt/sources.list`
+1. Replace all occurrences of "stretch" with "buster" in `/etc/apt/sources.list` (if you are using nano: search and replace is C-\)
 2. Execute the following commands in a `screen` terminal.
 3. `sudo apt update`
 4. `sudo apt dist-upgrade`. When asked, keep the installed version of config files.
