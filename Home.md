@@ -1,5 +1,5 @@
 # Putting C.H.I.Ps to use in 2020
-I think I have between 15 and 20 C.H.I.Ps that are still working. I received 2 C.H.I.Ps from the kickstarter campain, and after I have received them, I have thrice ordered batches of 5 additional C.H.I.Ps, 1 PocketChip, and an HDMI console kit. I was very lucky and have actually received all my orders, although the last order took a very long time to arrive (7 months). I have not ordered since then and have not really put all these C.H.I.Ps to good use.
+I think I have between 15 and 20 C.H.I.Ps that are still working. I received 2 C.H.I.Ps from the kickstarter campain, and after I had received them, I have thrice ordered batches of 5 additional C.H.I.Ps, 1 PocketChip, and an HDMI console kit. I was very lucky and have actually received all my orders, although the last order took a very long time to arrive (7 months). I have not ordered since then and have not really put all these C.H.I.Ps to good use.
 
 Now in 2020, with the manufacturer bankrupt, the original Debian Jessie distribution for the C.H.I.Ps seriously out-of-date, and myself using ESP8266 in places in my smart home where I had envisioned the C.H.I.Ps originally, I want to actually put my C.H.I.Ps to use. I am currently on vacation after almost 1 year of constant working and cancelled vacations because of workload, so that I can finally concentrate on a private project like this, putting the C.H.I.Ps to some use that cannot be covered by ESP8266. I may cover that use case (wireless multi-room audio transmission with RTP) in another repository.
 
@@ -111,7 +111,7 @@ deb http://chip.jfpossibilities.com/chip/debian/repo jessie main
 5. Become familiar with `screen`. 
 6. Sorry, really do become familiar with the tool `screen`. Learn at least that `C-a a d` will detach a screen within a screen and what `screen -rd` does. You may need them in the following steps.
 7. Execute all following commands in a `screen` terminal.
-8. Select your locale with `sudo dpkg-reconfigure locales`
+8. Select your locale with `sudo apt install locales; sudo dpkg-reconfigure locales`
 9. Select your timezone with `sudo dpkg-reconfigure tzdata`
 10. Upgrade your distribution to stretch with `sudo apt dist-upgrade`. It will ask questions. Install the maintainer's version of `sshd-config`, otherwise keep the locally installed version of configuration files.
 11. If at this point you are connected to the screen via wireless network, the connection may break when network-manager is updated. Reconnect via serial line if possible. If not possible, wait 5 minutes, connect a USB keyboard and type
