@@ -115,7 +115,7 @@ deb http://chip.jfpossibilities.com/chip/debian/repo jessie main
 6. Execute the distribution upgrade to Stretch in a `screen` terminal executing on the C.H.I.P.:
    * `apt dist-upgrade`
 7. The upgrade process will ask questions:
-   * Install the maintainer's version of `sshd-config`.
+   * Install the maintainer's version of `sshd-config`
    * Keep the locally installed version of all other configuration files when asked.
 8. The network may disconnect when Network Manager is upgraded.
 
@@ -131,5 +131,8 @@ I want to upgrade to current Debian 10 Buster. This is what I do:
 1. Replace all occurrences of "stretch" with "buster" in `/etc/apt/sources.list` (if you are using nano: search and replace is C-\)
 2. Execute the following commands in a `screen` terminal.
 3. `apt update`
-4. `apt dist-upgrade`. When asked, keep the installed version of config files.
-5. Replace the various ntp pool entries in /etc/ntp.conf with a single server entry pointing to your router.
+4. `apt dist-upgrade`
+   * When asked, keep the installed version of config files.
+5. Replace the various ntp "pool" entries in /etc/ntp.conf with a single server entry pointing to your router.
+6. Do not uninstall "no longer needed" packages with apt autoremove. C.H.I.P. will not boot after doing this.
+   * Find out which packages are actually required and set them to manually installed.
