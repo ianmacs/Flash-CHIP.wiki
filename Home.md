@@ -92,7 +92,7 @@ aba982c98d7c7434c3c785ef57549d04  CHIP-tools/.dl/testing-server-b543/spl-400000-
 
 The default images from NTC install Debian 8 (jessie), which is severly out of date and does not receive any security updates since way too long.
 
-1. Connect to your chip using the USB serial connection: On your linux computer, run `screen /dev/ttyACM0 115200` and use user chip password chip to log in.
+1. Connect to your chip using the USB serial connection: On your linux computer, run `screen /dev/ttyACM0 115200` and use user root password chip to log in.
 2. Replace content of file `/etc/apt/sources.list` with this content:
 ```
 deb http://ftp.de.debian.org/debian/ stretch main contrib non-free
@@ -106,28 +106,26 @@ deb-src http://ftp.de.debian.org/debian stretch-backports main contrib non-free
 
 deb http://chip.jfpossibilities.com/chip/debian/repo jessie main
 ```
-3. Connect to C.H.I.P to your wireless network with `sudo nmtui`.
-4. Then do `sudo apt update`. Install the tool `screen` with `sudo apt install screen`.
-5. Become familiar with `screen`. 
-6. Sorry, really do become familiar with the tool `screen`. Learn at least that `C-a a d` will detach a screen within a screen and what `screen -rd` does. You may need them in the following steps.
-7. Execute all following commands in a `screen` terminal.
-8. Select your locale with `sudo apt install locales; sudo dpkg-reconfigure locales`
-9. Select your timezone with `sudo dpkg-reconfigure tzdata`
-10. Upgrade your distribution to stretch with `sudo apt dist-upgrade`. It will ask questions. Install the maintainer's version of `sshd-config`, otherwise keep the locally installed version of configuration files.
-11. If at this point you are connected to the screen via wireless network, the connection may break when network-manager is updated. Reconnect via serial line if possible. If not possible, wait 5 minutes, connect a USB keyboard and type
-```
-chip
-chip
-sudo poweroff
-chip
-```
-If the chip does not power down after a few seconds, repeat a couple of times. If still powered on, remove the power supply and reboot.
+3. Change the host name and connect C.H.I.P to your wireless network with `nmtui`.
+4. Log out and back in.
+5. Then install screen and locales, configure locales and timezone:
+   *  `apt update`
+   *  `apt install screen locales`.
+   *  `dpkg-reconfigure locales tzdata`
+6. Execute the distribution upgrade to Stretch in a `screen` terminal executing on the C.H.I.P.:
+   * `apt dist-upgrade`
+7. The upgrade process will ask questions:
+   * Install the maintainer's version of `sshd-config`.
+   * Keep the locally installed version of all other configuration files when asked.
+8. The network may disconnect when Network Manager is upgraded.
 
 ## Upgrade to Debian 10 (buster)
 
-The upgrade to stretch may have installed a new kernel, which really is the latest kernel that NTC has published for stretch. Newer Debian releases will work with this old kernel for some time. When they do not anymore with Reboot to activate the new kernel if you have not done so since installing yet.
+The upgrade to Stretch may have installed a new kernel, which really is the latest kernel that NTC has published for Jessie. 
+Newer Debian releases will work with this old kernel for some time. 
+Reboot to activate the new kernel if you have not done so since installing yet.
 
-Reconnect to wireless network. Debian 9 seems to be still supported in 2020. You may stay there. 
+Reconnect to wireless network. Debian 9 Stretch seems to be still supported in 2020. You may decide to keep Stretch and not upgrade to Debian 10 Buster. 
 I want to upgrade to current Debian 10 Buster. This is what I do:
 
 1. Replace all occurrences of "stretch" with "buster" in `/etc/apt/sources.list` (if you are using nano: search and replace is C-\)
