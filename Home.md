@@ -130,7 +130,7 @@ I want to upgrade to current Debian 10 Buster. This is what I do:
 
 1. Replace all occurrences of "stretch" with "buster" in `/etc/apt/sources.list` (if you are using nano: search and replace is C-\)
 2. Execute the following commands in a `screen` terminal.
-3. `sudo apt update`
-4. `sudo apt dist-upgrade`. When asked, keep the installed version of config files.
+3. `apt update`
+4. `apt dist-upgrade`. When asked, keep the installed version of config files.
 
 This worked without any problems.
