@@ -132,5 +132,4 @@ I want to upgrade to current Debian 10 Buster. This is what I do:
 2. Execute the following commands in a `screen` terminal.
 3. `apt update`
 4. `apt dist-upgrade`. When asked, keep the installed version of config files.
-
-This worked without any problems.
+5. Replace the various ntp pool entries in /etc/ntp.conf with a single server entry pointing to your router.
