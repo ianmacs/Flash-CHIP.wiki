@@ -8,3 +8,5 @@
   * "No Limit" image
   * pink silkscreen
   * original half case with screw
+  * 8GB flash
+  * 83
