@@ -110,7 +110,7 @@ deb http://chip.jfpossibilities.com/chip/debian/repo jessie main
 4. Log out and back in.
 5. Then install screen and locales, configure locales and timezone:
    *  `apt update`
-   *  `apt install screen locales`.
+   *  `apt install screen locales`
    *  `dpkg-reconfigure locales tzdata`
 6. Execute the distribution upgrade to Stretch in a `screen` terminal executing on the C.H.I.P.:
    * `apt dist-upgrade`
