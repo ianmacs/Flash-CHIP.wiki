@@ -10,4 +10,8 @@
   * 8GB flash
   * 83
 * chip8d
-  * unclear if "No Limit" or not (not reflashed)
+  * 85
+* chip20
+  * 45
+
+
