@@ -136,3 +136,11 @@ I want to upgrade to current Debian 10 Buster. This is what I do:
 5. Replace the various ntp "pool" entries in /etc/ntp.conf with a single server entry pointing to your router.
 6. Do not uninstall "no longer needed" packages with apt autoremove. C.H.I.P. will not boot after doing this.
    * Find out which packages are actually required and set them to manually installed.
+
+## Fix ssh host keys
+Connect to the just upgraded C.H.I.P. via ssh to verify that this works.  If it does, 
+check if file /etc/rc.local.orig exits.  If it does, execute
+```
+mv /etc/rc.local.orig /etc/rc.local
+```
+to prevent host keys from changing with every reboot.
