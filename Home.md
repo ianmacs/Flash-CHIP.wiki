@@ -144,3 +144,10 @@ check if file /etc/rc.local.orig exits.  If it does, execute
 mv /etc/rc.local.orig /etc/rc.local
 ```
 to prevent host keys from changing with every reboot.
+
+## Disable WiFi power saving to speed up WLAN
+```
+sudo apt install iw
+sudo nano /etc/rc.local # Add line /sbin/iw dev wlan0 set power_save off
+sudo /sbin/iw dev wlan0 set power_save off
+```
